@@ -4,6 +4,16 @@
 
 整仓安装时从仓库根调用：`python skills/patent-disclosure/tools/…`。单独拷走本包时，本目录即为 `tools/`。
 
+## 模板与原生文档交付
+
+| 工具 | 用途 |
+|------|------|
+| `fill_docx_template.py` | 在原模板指定段落前后填入 Markdown/DOCX 内容，报告固定段落与包内文件保留情况 |
+| `word_native_diagram.py` | 将节点与连线 JSON 生成为 Word 原生可编辑画布 |
+| `check_docx_delivery.py` | 核对数学表达与 OMML 数量、原生画布，定位可能遗漏的数学符号 |
+
+用法、输入示例与检查方式见 `../references/document_delivery.md`。新工具复用现有依赖，默认转换入口保持可用。
+
 ## 国知局公布公告检索（交底 Step 5 轻量查新）
 
 | 脚本 | 作用 |

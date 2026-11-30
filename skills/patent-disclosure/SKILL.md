@@ -17,7 +17,9 @@ user-invocable: false
 
 ## 输入
 
-发明人材料、项目目录、可选 `.tex`；类型与联系人在 `prompts/intake.md` 收敛，不全可推断并注明假设。`--type` 与 intake 一致。线稿、CAD、公式、Word 出图、PDF 转 md 用本包 `tools/`。
+发明人材料、项目目录、方案、代码、研发记录、Office/PDF 文档、已有交底及可选模板；类型与联系人在 `prompts/intake.md` 收敛，不全可推断并注明假设。`--type` 与 intake 一致。线稿、CAD、公式、Word 出图、PDF 转 md 用本包 `tools/`。
+
+材料按用途区分本案技术、背景技术、写作参考和格式模板。有用户模板、编辑要求或继续修订时，读取 `references/document_delivery.md`，记录并沿用案件交付要求。
 
 可选：用户点名的蒸馏档，按 `prompts/distill_ref.md` 读取第五、六章的切法，不提供事实。
 
@@ -33,7 +35,7 @@ user-invocable: false
 | Step 5.5 | 同文件「**D1 锁定与区别特征 Fk**」：主比对钉一篇最接近 + 逐特征表（可 D2 补行）+ **三态门禁**，落 `查新与区别定位_*.md`。三态都进 Step 6/7；**不过**仍成文但创造性降级 |
 | 旁路 · 蒸馏参考 | 用户点名蒸馏档，或经根路由「组合路由」带来档案路径时，Step 5.5 之后 `prompts/distill_ref.md`；没有则跳过 |
 | Step 6 | `prompts/disclosure_preview.md`：**默认不等人**，直接 Step 7。仅用户点名「预览 / 先看方向 / 确认后再写」才停。方向摘要写入定稿回复、**交付后请确认**之前 |
-| Step 7 | 对应类型 `disclosure_builder.md` + `template_reference.md` |
+| Step 7 | 对应类型 `disclosure_builder.md` + `template_reference.md`；用户模板及编辑要求按 `references/document_delivery.md` |
 | Step 8 | `prompts/disclosure_self_check.md` |
 | 迭代 | `iteration_context.md` / `merger.md` / `correction_handler.md` |
 | 旁路 · 保护型 1+N | 首篇定稿后 `prompts/fence/guardrails.md`；用户同意则 `decompose.md` → `design_around.md` → `matrix.md` → `plan.md`（family.yaml + 专利布局.md）→ `score.md`（立项后弱校验）→ 确认后 `dispatch.md` |

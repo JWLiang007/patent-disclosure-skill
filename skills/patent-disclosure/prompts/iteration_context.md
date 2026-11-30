@@ -24,13 +24,14 @@
 **输入**
 
 - 对话中的本轮说明；用户 **@** 的文件或粘贴片段。
+- 读取案件目录 `case_requirements.yaml`（如有）及相关材料记录，沿用模板、材料版本、图示编辑方式、公式格式、效果和引用选择；本轮用户说明有调整时更新相应项。
 - **`Read`** 当前作为基准的交底书 `.md`（路径由用户给出或对话中已出现）。
 - 实用新型 / 外观：迭代涉及附图或主题时，**必**处理案件目录 **`figure_plan.yaml`**（**无则创建、有则 Read 后重评**；并 Read structure/appearance schema 若存在）。
 
 **输出**
 
 - 合并或纠正后的全文写入**新文件**，不得默认覆盖旧稿：  
-  **`{规范化案件名}_{YYYYMMDDHHmmss}.md`** + **`mermaid_render.py` 生成的同名 `.docx`**。  
+  **`{规范化案件名}_{YYYYMMDDHHmmss}.md`** + 同名 Word，生成方式采用本案模板与图形要求（见 `../references/document_delivery.md`）。
 - 与 **Step 7 首次定稿**为**同一命名规则**（凡落盘交付均带时间戳），详见 **`disclosure_builder.md` §7.3 第 5 点**。  
 - 旧版 `.md`/`.docx` 保留在同目录，便于对照（用户明确要求覆盖时再覆盖）。
 - 实用/外观：材料或主题有变时，**同目录更新 `figure_plan.yaml`**（可覆盖该清单文件；正文仍用新时间戳），使入文图、相关性排序与 **`relates_to`** 与当前主题一致。
@@ -49,7 +50,7 @@
 2. **类型**：合并迭代 / 纠正迭代。  
 3. **用户说明摘要**：本轮用户意图、要点（可含 @ 文件名称）。  
 4. **本轮交付文件**：新时间戳 `.md`、`.docx` 文件名。  
-5. **合并/纠正摘要摘录**：与当轮对话中「合并摘要（留档）」「纠正摘要（留档）」一致或为其缩写。
+5. **合并/纠正摘要摘录**：与当轮对话中「合并摘要（留档）」「纠正摘要（留档）」一致或为其缩写；摘要中记录本轮调整的模板、材料范围、图形、公式、效果或引用方式。
 
 **推荐**：在写出交付文件并生成 Word 之后，执行 **`Bash`**：
 
@@ -72,7 +73,7 @@ python skills/patent-disclosure/tools/iteration_dialog_log.py --case-dir "{案�
    - 外观：按 `image_gen.md` + `design_lineart_assist.md` 重评/补线稿（不问用户；实拍与线稿都入 md 与 Word；CAD 不入文）。  
    - 实用：按 `image_gen.md` + `structure_lineart_assist.md` + `structure_lineart_compose.md` 重评/补线稿（不问用户；按件写出子 SVG 再拼总图；件号 overlay；CAD 不入文）。  
 3. 在稿内完成合并或纠正逻辑（自检 **8.1（发明：标题/术语/实施例）、8.2、8.3** 见 `disclosure_self_check.md`；实用/外观核 **8.4/8.5**）。术语族替换须 1.1 至第六章及 mermaid 整族对齐，机制不丢。  
-4. **`Write`** 新时间戳 `.md` → 运行 **`mermaid_render.py -o`** 写出定稿图与 **`.docx`**。  
+4. **`Write`** 新时间戳稿，按案件要求转换 Word 或填充模板，并同步图示、公式及最终页面检查。
 5. 追加 **`交底书修订对话记录.md`**（**`iteration_dialog_log.py`** 或手工），见上文「修订对话记录」。  
 6. 在回复中写明新文件路径，并输出该模板要求的 **「合并摘要（留档）」**或 **「纠正摘要（留档）」**，其后按 **`prompts/delivery_confirm.md`** 输出 **`## 交付后请确认`**（含 figure_plan 是否同步；CAD/STEP 写在第 1 条）。
 

@@ -18,7 +18,7 @@
 
 **失败**：无可用工具、调用失败、或 0 条且无法补摘要 → **进入 B**，不要先跑 `cnipa_epub_search.py`。用户未点名且会话无专利检索 MCP → 走 **A**。
 
-**1.1**：检索说明写该源的公开名称（工具自报或「专利数据库」）；来源 URL 用 MCP 给出的稳定详情页。
+**1.1**：检索说明写该源的公开名称（工具自报或「专利数据库」）。查新记录保存 MCP 给出的稳定详情页；正文引用形式按 `../references/document_delivery.md`。
 
 ### A. 中国专利公布公告（无 A0 时优先）
 
@@ -123,7 +123,7 @@
    - 成功时 **stdout 仅一行** **`EPUB_HITS_JSON:`** + JSON 数组（UTF-8，含中文 `abstract`、**`ipc_codes` / `loc_codes`**）；**`EPUB_PROGRESS:`** / **`EPUB_MERGE:`** / **`EPUB_NOTE:`** / **`EPUB_HINT:`** / **`EPUB_CLASS_HINT:`** / **`BROWSER:`** / **`CNIPA_EPUB_ERROR:`** 等在 **stderr**（多为 ASCII 机读标记）。`EPUB_PROGRESS:` 标明当前卡在 `goto` / `gate` / `submit` 哪一段。
    - **stderr ≠ 失败**：退出码 **0** 且 stdout 有 `EPUB_HITS_JSON:` 即为成功。PowerShell 把 stderr 显示为 `NativeCommandError` 或中文乱码时，仍以该行 JSON 为准。脚本已 UTF-8 输出。
    - 解析命中时以 **stdout 该行 JSON 为准**。
-   - 将召回结果中可核验的公开号、标题、详情链接写入查新笔记与 1.1（见下 **`abstract` 必用**）。A 用 JSON `link`；A0 用 MCP 详情页，**禁止**编造公布站 URL。
+   - 查新笔记保存召回结果中经核验的公开号、标题及详情链接，正文按本案引用形式呈现（见下 `abstract` 必用）。A 用 JSON link；A0 用 MCP 详情页。
    - **三种失败，分开处理**：
      1. **导航失败**（退出码非 0，stderr 有 `CNIPA_EPUB_ERROR:` `stage=goto|gate|submit`）：看 `hint=`。`skip_epub`（通常是第一轮首页打不开）→ 才进入 **B**。`keep_round1`（通常是第二轮高级查询）→ **保留第一轮 JSON**，按 3b.4 回补。
      2. **真 0 条**（退出码 0，`EPUB_HITS_JSON: []`）：换词 / 减分类号 / 回补。
@@ -144,7 +144,7 @@
    | 1.1 技术方案 | 消化摘要后用自己的话写「方案 + 应用 + 局限」 | 整段粘贴官方摘要，或脱离摘要杜撰手段 |
    | 证据级别 | 摘要级判断写成摘要级 | 写成「已核实全文」 |
 
-7. **链接与著录**：页面可访问且与著录项一致之后，才把该 URL 写入 1.1。公开号与 URL 须对得上召回结果。
+7. **链接与著录**：核验页面与著录项对应后，将 URL 保存到查新记录。1.1 按本案要求采用链接、文献标识或来源附录。
 
    | 来源 | 1.1「来源链接」 |
    |------|-----------------|
@@ -176,14 +176,14 @@
 - 技术方案要点（召回条目含摘要时，要点须与摘要理解一致，见上文「`abstract` 必用」）
 - 应用场景
 - **局限性**
-- **公开源 URL（必填）**：每一条附带至少一个可公开访问、与著录项一致的链接，写入查新笔记与交底书 1.1。页面可访问且对应同一文献之后，才写入。公开号、URL 只写召回结果或已打开页面里有的。
+- **公开源 URL**：查新记录为每条文献保存经核验、与著录项一致的公开链接。交底书正文按 `../references/document_delivery.md` 的引用方式呈现，默认使用链接。
 
 ### 链接来源与格式（须准确）
 
 | 类型 | 推荐 URL 形式 | 说明 |
 |------|----------------|------|
 | 美国等专利（公开出版物号） | `https://patents.google.com/patent/US20240118920A1/en` | 将 `US20240118920A1` 替换为实际公开号；以 Google Patents 页面能打开且标题/摘要匹配为准。 |
-| 中国专利（**§A 国知局 JSON 命中**） | JSON 的 **`link`**，如 `http://epub.cnipa.gov.cn/patent/CN119781913A` | 1.1「来源链接」照抄 `link`。 |
+| 中国专利（**§A 国知局 JSON 命中**） | JSON 的 `link`，如 `http://epub.cnipa.gov.cn/patent/CN119781913A` | 查新记录采用返回的 link，正文按本案引用方式呈现。 |
 | 中国专利（**A0 MCP 命中**） | MCP 返回的稳定详情页 | **禁止**编造公布站 URL。无 URL 时按下一行备取。 |
 | 中国专利（**§B / WebSearch 补条**） | `https://patents.google.com/patent/CNXXXXXXXXXA/en`（或对应 B 型等） | 无国知局 `link`、非 A0 详情页、经 §B 所得条目使用。 |
 | 学术论文（含 Scholar） | Scholar 条目页、出版社官方页或 **`https://doi.org/10.xxxx/...`** | Scholar 链接若重定向或镜像，以最终可长期解析的 DOI/出版社页为准。 |

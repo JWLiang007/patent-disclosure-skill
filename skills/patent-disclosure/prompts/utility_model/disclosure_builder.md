@@ -6,6 +6,8 @@
 
 成文前须已有 StructureSchema（`prompts/fill_structure_schema.md`）及同目录 **`figure_plan.yaml`**（`references/schemas/figure_plan.schema.yaml`）。
 
+用户模板与交付要求见 `../../references/document_delivery.md`；以下结构作为内容组织参考，按用户模板填写对应区域，图示与引用采用已确定的方式。
+
 ## 7.1 章节结构（实用新型）
 
 ```
@@ -55,7 +57,7 @@
 - **多图联读**：正文「如图 M 为图 N 的局部/剖视…」须与 `relates_to` 一致；跨图件号同一套命名。  
 - **结构线稿（必做）**：成文前已按 `prompts/image_gen.md` + `prompts/structure_lineart_assist.md` + `prompts/structure_lineart_compose.md` 选用或生成；图上件号须与 `structure_schema.parts` 一致。CAD 投影不得入文。  
 - 连接关系可用表格；必要时用简短 mermaid `flowchart` 表达「A —卡扣→ B」（**不是**发明那套系统框图/调度流程图）。  
-- 若有 mermaid，定稿可用 `tools/mermaid_render.py` 转 PNG。
+- 如有流程图或框图，按交付要求选择图片、可编辑源文件或 Word 原生图形，详见 `../../references/document_delivery.md`。
 
 ## 7.4 第三章写作要点
 
